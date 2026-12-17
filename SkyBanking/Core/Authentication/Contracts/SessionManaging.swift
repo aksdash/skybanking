@@ -14,23 +14,20 @@ enum SessionDecision : Equatable{
 
 
 
-protocol SessionManaging{
-    func evaluateSession () async throws -> SessionDecision
-    func confirmLocalUnlock () async
-    func lockSession() async
-    func endSession() async
+@MainActor
+protocol SessionManaging : AnyObject{
+    var state : SessionState {get}
+    func startSession(for user : AuthenticatedUser)throws
+    func lock(reason: LockReason)
+    func unlock() throws
+    func expire()
+    func endSession()
+    
 }
 
 
 
-protocol IdentityAuthenticating{
-    func signIn () async throws
-    func refreshSession () async throws
-    func logout() async
-}
 
-protocol SecureTokenStoring{
-    func saveTokens () throws
-    func retrivetokens () throws -> AnyObject
-}
+
+
 

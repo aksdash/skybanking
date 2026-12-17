@@ -12,7 +12,8 @@ enum BiometricError: Error {
 }
 
 protocol BiometricAuthenticating{
-    func authenticate () async throws
+    func authenticate (reason : String) async throws
+    func isAvailable() -> Bool
 }
 
 
