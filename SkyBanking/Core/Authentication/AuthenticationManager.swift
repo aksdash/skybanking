@@ -24,7 +24,7 @@ final class AuthenticationManager{
 }
 
 extension AuthenticationManager{
-    func restoreSession() async {
+   /* func restoreSession() async {
         do {
             let decision = try await sessionManager.evaluateSession()
             switch decision {
@@ -45,12 +45,12 @@ extension AuthenticationManager{
         }catch{
             state = .locked
         }
-    }
+    }*/
 }
 
 extension AuthenticationManager {
 
-    func unlockWithBiometrics() async {
+    /*func unlockWithBiometrics() async {
 
         guard state == .locked else { return }
 
@@ -66,14 +66,14 @@ extension AuthenticationManager {
             // an otherwise valid server session.
             state = .locked
         }
-    }
+    }*/
 }
 
 extension AuthenticationManager {
 
     func signInAnotherWay() async {
 
-        guard state == .locked ||
+       /* guard state == .locked ||
               state == .unauthenticated else { return }
 
         state = .reauthenticating
@@ -85,13 +85,14 @@ extension AuthenticationManager {
 
         } catch {
             state = .locked
-        }
+        }*/
     }
+        
 }
 
 extension AuthenticationManager {
 
-    func logout() async {
+   /* func logout() async {
 
         state = .loggingOut
 
@@ -103,5 +104,5 @@ extension AuthenticationManager {
         await identityAuthenticator.logout()
 
         state = .unauthenticated
-    }
+    }*/
 }

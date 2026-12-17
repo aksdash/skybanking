@@ -6,11 +6,23 @@
 //
 
 enum AuthenticationState: Equatable{
+    case initialising
     case unauthenticated
     case authenticating
-    case authenticated
-    case locked
-    case reauthenticating
-    case loggingOut
+    case authenticated(AuthenticatedUser)
+    case failed(AuthenticationFailure)
+    
     
 }
+
+
+enum AuthenticationFailure: Equatable, Sendable {
+    case invalidCredentials
+    case accountLocked
+    case networkUnavailable
+    case serviceUnavailable
+    case cancelled
+    case unexpected
+}
+
+

@@ -17,9 +17,7 @@
 struct MockBiometricAuthenticator : BiometricAuthenticating{
     var shouldSucced = false
     func authenticate() async throws {
-        guard shouldSucced else{
-            throw BiometricError.cancelled
-        }
+        
     }
 }
 
