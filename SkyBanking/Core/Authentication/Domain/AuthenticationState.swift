@@ -16,7 +16,7 @@ enum AuthenticationState: Equatable{
 }
 
 
-enum AuthenticationFailure: Equatable, Sendable {
+enum AuthenticationFailure: Error, Equatable, Sendable {
     case invalidCredentials
     case accountLocked
     case networkUnavailable
